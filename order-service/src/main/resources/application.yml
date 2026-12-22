@@ -1,0 +1,19 @@
+resilience4j:
+  retry:
+    instances:
+      getProduct:
+        maxAttempts: 3
+        waitDuration: 10s
+        retryExceptions:
+          - org.springframework.web.client.HttpServerErrorException
+
+
+  bulkhead:
+    instances:
+      getNum:
+        maxConcurrentCalls: 2
+        maxWaitDuration: 0
+
+payment:
+  service:
+    base-url: ${PAYMENT_SERVICE_BASE_URL:http://localhost:8082}

@@ -1,0 +1,31 @@
+server:
+  port: ${AI_SERVICE_PORT:8085}
+
+spring:
+  application:
+    name: ai-customer-support-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  ai:
+    model:
+      chat: openai
+    openai:
+      base-url: ${OPENAI_BASE_URL:}
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        model: openai/gpt-oss-20b
+        temperature: 0.2
+
+order:
+  service:
+    baseurl: ${ORDER_SERVICE_BASE_URL:http://localhost:8080}
+
+payment:
+  service:
+    baseurl: ${PAYMENT_SERVICE_BASE_URL:http://localhost:8082}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:}

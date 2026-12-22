@@ -1,0 +1,10 @@
+/target/
+.idea/
+*.iml
+.env
+*.log
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
