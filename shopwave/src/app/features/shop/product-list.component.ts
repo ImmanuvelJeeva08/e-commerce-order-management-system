@@ -91,7 +91,7 @@ export class ProductListComponent {
 
   readonly low = LOW_STOCK_THRESHOLD;
   readonly skeletons = [1, 2, 3, 4, 5, 6, 7, 8];
-  readonly pageSize = 12;
+  readonly pageSize = 15;
 
   readonly page = signal(0);
   readonly search = signal('');

@@ -22,9 +22,8 @@ public class PaymentController {
     }
 
     @GetMapping("/api/payments/orders/{orderId}")
-    public ResponseEntity<PaymentStatusResponse> status(
-            @PathVariable String orderId,
-            JwtAuthenticationToken authentication) {
+    public ResponseEntity<PaymentStatusResponse> status(@PathVariable String orderId, JwtAuthenticationToken authentication) {
+        System.out.println("Check payment status = "+orderId);
         return ResponseEntity.ok(payments.getStatus(
                 orderId, authentication.getToken().getTokenValue()));
     }

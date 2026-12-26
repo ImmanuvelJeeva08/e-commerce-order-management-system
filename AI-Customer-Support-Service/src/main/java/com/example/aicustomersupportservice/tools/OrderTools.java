@@ -36,7 +36,7 @@ public class OrderTools {
         this.conversationId = conversationId;
     }
 
-    @Tool(description = "Retrieve the authenticated customer's own orders. Use only after the customer specifies LATEST, OLDEST, or ALL. sortOrder must be LATEST or OLDEST; limit must be 1 to 20; offset is 0 for the first batch and increases by the previous batch size for more orders. Results include serial numbers.")
+    @Tool(description = "Retrieve the authenticated customer's own orders. Use only after the customer specifies LATEST, OLDEST, or ALL. sortOrder must be LATEST or OLDEST; limit must be 1 to 5; offset is 0 for the first batch and increases by the previous batch size for more orders. Results include serial numbers.")
     public OrderListResult getMyOrders(String sortOrder, Integer limit, Integer offset) {
         System.out.println("authenticatedSubject = "+authenticatedSubject +" conversationId "+conversationId);
         selectionStore.clear(authenticatedSubject, conversationId);
