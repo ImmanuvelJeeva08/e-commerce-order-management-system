@@ -32,7 +32,7 @@ payment:
     key-id: ${RAZORPAY_KEY_ID:}
     key-secret: ${RAZORPAY_KEY_SECRET:}
     webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
-    callback-url: http://localhost:4200/api/payments/razorpay/callback
+    callback-url: ${RAZORPAY_CALLBACK_URL:http://localhost:4200/api/payments/razorpay/callback}
   order-service:
     base-url: ${ORDER_SERVICE_BASE_URL:http://localhost:8080}
     token: ${ORDER_SERVICE_TOKEN:}
@@ -40,7 +40,7 @@ payment:
     success-topic: payment-successful
 
   reconciliation:
-    fixed-delay: 60000
+    fixed-delay: 300000
 
 
 

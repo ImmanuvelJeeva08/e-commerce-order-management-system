@@ -33,7 +33,7 @@ public class PaymentReconciliationService {
         this.paymentRecordService = paymentRecordService;
     }
 
-//    @Scheduled(fixedDelayString = "${payment.reconciliation.fixed-delay:60000}")
+    @Scheduled(fixedDelayString = "${payment.reconciliation.fixed-delay:300000}")
     public void reconcileUnknownPayments() {
 
         List<Payment> unknownPayments =
