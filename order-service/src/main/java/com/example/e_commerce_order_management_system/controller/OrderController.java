@@ -49,6 +49,10 @@ public class OrderController {
 
         OrderResponse order = orderService.createOrder(orderRequest, idempotencyKey);
         PaymentLinkResponse payment = paymentServiceClient.createPaymentLink(order.orderId());
+        orderService.publishOrderPlacedEvent(
+                order.orderId(),
+                payment.paymentUrl()
+        );
         CheckoutResponse checkout = new CheckoutResponse(order, payment);
 
         return ResponseEntity.status(HttpStatus.CREATED)

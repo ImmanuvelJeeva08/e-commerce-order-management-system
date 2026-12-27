@@ -20,10 +20,11 @@ public class NotificationOutboxPublisher {
     public NotificationOutboxPublisher(NotificationOutboxRepository repository, KafkaTemplate<Object,Object> kafka) {
         this.repository=repository; this.kafka=kafka;
     }
-//    @Scheduled(fixedDelayString="${app.notification.outbox-delay-ms:1500}")
+    @Scheduled(fixedDelayString="${app.notification.outbox-delay-ms:60000}")
     public void publishPending() {
         for (NotificationOutboxEvent event : repository.findTop50ByPublishedFalseOrderByCreatedAtAsc()) {
             try {
+                System.out.println("Event Polled =" +event.getId());
                 kafka.send(topic, event.getId(), event.getPayload()).get(8, TimeUnit.SECONDS);
                 markPublished(event.getId());
             } catch (Exception ex) {

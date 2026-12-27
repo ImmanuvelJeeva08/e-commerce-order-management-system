@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -27,23 +28,68 @@ public class NotificationOutboxService {
                 user.getUuid(), user.getName(), user.getEmail(), user.getMobileNumber(), null, null, null, "INR",
                 Map.of("name", safe(user.getName()))));
     }
-    public void orderEvent(String eventType, Order order, Map<String,String> extra) {
+    public void orderEvent(
+            String eventType,
+            Order order,
+            Map<String, String> extra) {
+
         User user = order.getCustomer().getUser();
-        Map<String,String> details = new LinkedHashMap<>();
-        if (extra != null) details.putAll(extra);
-        String items = order.getOrderItems().stream()
-                .map(i -> i.getProduct().getName() + " x " + i.getQuantity())
-                .collect(Collectors.joining(", "));
-        details.put("items", items);
-        enqueue(new NotificationEvent(UUID.randomUUID().toString(), eventType, LocalDateTime.now(),
-                user.getUuid(), user.getName(), user.getEmail(), user.getMobileNumber(), order.getUuid(),
-                order.getOrderStatus().name(), order.getTotalAmount(), "INR", details));
-    }
-    private void enqueue(NotificationEvent event) {
+
+        Map<String, String> details = new LinkedHashMap<>();
+
+        if (extra != null) {
+            details.putAll(extra);
+        }
+
+        List<Map<String, Object>> items = order.getOrderItems().stream()
+                .map(i -> Map.<String, Object>of(
+                        "productName", i.getProduct().getName(),
+                        "quantity", i.getQuantity(),
+                        "unitPrice", i.getPrice()
+                ))
+                .toList();
+
         try {
-            repository.save(new NotificationOutboxEvent(event.eventId(), mapper.writeValueAsString(event)));
-        } catch (JacksonException ex) {
-            throw new IllegalStateException("Could not serialize notification event", ex);
+            details.put("items", mapper.writeValueAsString(items));
+
+            enqueue(new NotificationEvent(
+                    UUID.randomUUID().toString(),
+                    eventType,
+                    LocalDateTime.now(),
+                    user.getUuid(),
+                    user.getName(),
+                    user.getEmail(),
+                    user.getMobileNumber(),
+                    order.getUuid(),
+                    order.getOrderStatus().name(),
+                    order.getTotalAmount(),
+                    "INR",
+                    details
+            ));
+
+        } catch (Exception ex) {
+            throw new IllegalStateException(
+                    "Could not create order notification",
+                    ex
+            );
+        }
+    }
+
+    private void enqueue(NotificationEvent event) {
+
+        try {
+            repository.save(
+                    new NotificationOutboxEvent(
+                            event.eventId(),
+                            mapper.writeValueAsString(event)
+                    )
+            );
+
+        } catch (Exception ex) {
+            throw new IllegalStateException(
+                    "Could not serialize notification event",
+                    ex
+            );
         }
     }
     private String safe(String value) { return value == null ? "" : value; }

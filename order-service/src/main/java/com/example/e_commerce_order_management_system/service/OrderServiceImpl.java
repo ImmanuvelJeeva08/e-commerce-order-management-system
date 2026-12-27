@@ -196,7 +196,6 @@ public class OrderServiceImpl implements OrderService{
         order.setRequestHash(requestHash);
 
         Order savedOrder = orderRepository.save(order);
-        notificationOutboxService.orderEvent("ORDER_PLACED", savedOrder, Map.of());
 
         productCacheEvictor.evictAfterCommit(touchedProducts);
 
@@ -557,5 +556,13 @@ public class OrderServiceImpl implements OrderService{
                 || status == OrderStatus.PAYMENT_EXPIRED
                 || status == OrderStatus.PAYMENT_CANCELLED
                 || status == OrderStatus.CANCELLED;
+    }
+
+    public void publishOrderPlacedEvent(String orderId, String paymentUrl) {
+
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderNotFoundException("Order not found"));
+
+        notificationOutboxService.orderEvent("ORDER_PLACED", order, Map.of("paymentUrl", paymentUrl));
     }
 }

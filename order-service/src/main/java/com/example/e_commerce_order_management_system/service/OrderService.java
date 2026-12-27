@@ -19,4 +19,6 @@ public interface OrderService {
 
     OrderResponse cancelOrder(String orderId);
 
+    void publishOrderPlacedEvent(String orderId, String paymentUrl);
+
 }
