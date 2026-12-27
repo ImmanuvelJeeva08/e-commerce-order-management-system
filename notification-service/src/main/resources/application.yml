@@ -1,0 +1,77 @@
+server:
+  port: ${NOTIFICATION_SERVICE_PORT:8084}
+
+spring:
+  application:
+    name: notification-service
+
+  datasource:
+    url: ${NOTIFICATION_DB_URL:jdbc:mysql://localhost:3306/notification_db?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Local development only; use Flyway/Liquibase for production
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      ack-mode: manual_immediate
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${GMAIL_USERNAME:}
+    password: ${GMAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  kafka:
+    topic: notification-events
+
+  providers:
+    email: ${EMAIL_PROVIDER:gmail}
+    sms: ${SMS_PROVIDER:console}
+
+  resend:
+    api-key: ${RESEND_API_KEY:}
+    from: ${RESEND_FROM:}
+
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    from-number: ${TWILIO_FROM_NUMBER:}
+
+  email:
+    shop-url: ${SHOPWAVE_FRONTEND_URL:}
+    support-email: ${SHOPWAVE_SUPPORT_EMAIL:}
+
+  delivery:
+    poll-ms: ${NOTIFICATION_POLL_MS:60000}
+    max-attempts: ${NOTIFICATION_MAX_ATTEMPTS:6}
+
+logging:
+  level:
+    com.example.notification: INFO

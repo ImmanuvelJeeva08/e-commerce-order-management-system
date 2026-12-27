@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="margin:0;background:#f1f5f9;">
+
+<table width="100%" cellpadding="0" cellspacing="0"
+       style="padding:25px 10px;">
+    <tr><td align="center">
+        <table width="600" cellpadding="0" cellspacing="0"
+               style="max-width:600px;background:#ffffff;">
+
+            <tr><td th:replace="~{email/fragments :: header}"></td></tr>
+
+            <tr><td style="padding:30px;font-family:Arial,sans-serif;
+              color:#334155;">
+
+                <h2 style="color:#92400e;">
+                    Your payment link was cancelled
+                </h2>
+
+                <p>Hi <strong th:text="${customerName}">Customer</strong>,</p>
+
+                <p style="line-height:1.7;">
+                    The payment link associated with your order
+                    has been cancelled.
+                </p>
+
+                <div style="background:#fffbeb;padding:20px;
+            border-radius:6px;">
+
+                    <strong style="color:#92400e;">
+                        Payment link cancelled
+                    </strong>
+
+                    <p style="margin-bottom:0;">
+                        Order #
+                        <span th:text="${orderId}">SW-10245</span>
+                    </p>
+
+                </div>
+
+                <p style="line-height:1.7;">
+                    Your order has been closed, and the inventory
+                    reserved for this order has been released.
+                </p>
+
+                <p style="line-height:1.7;">
+                    If you still wish to purchase these products,
+                    you can start a new order on ShopWave.
+                </p>
+
+                <p style="text-align:center;margin:30px 0;">
+                    <a th:href="${shopUrl}"
+                       style="background:#172554;color:#ffffff;
+          padding:14px 30px;text-decoration:none;
+          border-radius:5px;font-weight:bold;">
+                        Explore ShopWave
+                    </a>
+                </p>
+
+                <p>Thank you for considering ShopWave.</p>
+                <strong>Team ShopWave</strong>
+
+            </td></tr>
+
+            <tr><td th:replace="~{email/fragments :: footer}"></td></tr>
+
+        </table>
+    </td></tr>
+</table>
+</body>
+</html>

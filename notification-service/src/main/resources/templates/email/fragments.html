@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="header">
+    <table width="100%" cellpadding="0" cellspacing="0"
+           border="0" style="background-color:#172554;">
+        <tr>
+            <td align="center" style="padding:24px 15px;">
+                <h1 style="margin:0;color:#ffffff;
+                           font-family:Arial,sans-serif;
+                           font-size:28px;letter-spacing:1px;">
+                    ShopWave
+                </h1>
+                <p style="margin:6px 0 0;color:#bfdbfe;
+                          font-family:Arial,sans-serif;
+                          font-size:11px;letter-spacing:2px;">
+                    SHOP SMART. LIVE BETTER.
+                </p>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div th:fragment="footer">
+    <table width="100%" cellpadding="0" cellspacing="0"
+           border="0" style="background-color:#f1f5f9;">
+        <tr>
+            <td align="center"
+                style="padding:24px 15px;
+                       font-family:Arial,sans-serif;
+                       color:#64748b;">
+
+                <p style="margin:0 0 10px;font-size:13px;">
+                    Thank you for shopping with ShopWave!
+                </p>
+
+                <p style="margin:0 0 10px;font-size:12px;">
+                    Need assistance?
+                    <a th:href="'mailto:' + ${supportEmail}"
+                       th:text="${supportEmail}"
+                       style="color:#1d4ed8;">
+                        support@example.com
+                    </a>
+                </p>
+
+                <p style="margin:0;font-size:11px;">
+                    This is an automated notification.
+                    Please do not reply to this email.
+                </p>
+
+                <p style="margin:12px 0 0;font-size:11px;">
+                    &copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span>
+                    ShopWave. All rights reserved.
+                </p>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
