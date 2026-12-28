@@ -212,6 +212,48 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  #----------------------------------------------
+  # Notification Service ------------------------
+  #----------------------------------------------
+  notification-service:
+    image: shopwave-notification-service:1.0
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    container_name: shopwave-notification-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      NOTIFICATION_SERVICE_PORT: 8084
+      NOTIFICATION_DB_URL: jdbc:mysql://mysql:3306/notification_db?createDatabaseIfNotExist=true
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+
+      EMAIL_PROVIDER: gmail
+      GMAIL_USERNAME: ${GMAIL_USERNAME}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD}
+
+      SHOPWAVE_FRONTEND_URL: https://shopwave-demo.mooo.com
+      SHOPWAVE_SUPPORT_EMAIL: ${GMAIL_USERNAME}
+
+      NOTIFICATION_POLL_MS: 60000
+      NOTIFICATION_MAX_ATTEMPTS: 6
+
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m -XX:MaxMetaspaceSize=128m
+    expose:
+      - "8084"
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
   # --------------------------------------------------
   # AI Customer Support Service
   # --------------------------------------------------
