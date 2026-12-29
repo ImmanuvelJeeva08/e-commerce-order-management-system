@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@SpringBootTest
+@SpringBootTest(properties = "security.jwt.secret=test-only-signing-secret-that-is-long-enough-for-hmac-sha256")
 class RagRetrievalServiceTest {
 
     @Autowired
