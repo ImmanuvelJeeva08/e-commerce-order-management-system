@@ -1,0 +1,42 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Java / Gradle / Maven
+.gradle/
+**/.gradle/
+**/build/
+**/target/
+*.class
+*.jar
+*.log
+
+# Node / Angular
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.angular/
+**/.angular/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary tokenizer and test files
+tokenizer.json
+*Tokenizer*Test.java
+*PathMoveTest.java
+LibUtils.java
+
+# Temporary local debugging files
+AtomicMove*.java
+TestGitHub.java
+
+# Temporary EC2 production reference
+docker-compose.ec2.yml
