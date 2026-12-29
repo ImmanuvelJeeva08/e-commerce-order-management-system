@@ -8,15 +8,33 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
+  datasource:
+    url: ${PGVECTOR_URL:jdbc:postgresql://localhost:5433/shopwave_vectors}
+    username: ${PGVECTOR_USERNAME:shopwave}
+    password: ${PGVECTOR_PASSWORD}
   ai:
     model:
       chat: openai
+      embedding: transformers
     openai:
       base-url: ${OPENAI_BASE_URL:}
       api-key: ${OPENAI_API_KEY:}
       chat:
         model: openai/gpt-oss-20b
         temperature: 0.2
+    embedding:
+      transformer:
+        tokenizer:
+          uri: classpath:/onnx/all-MiniLM-L6-v2/tokenizer.json
+        onnx:
+          model-uri: classpath:/onnx/all-MiniLM-L6-v2/model.onnx
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 384
+        max-document-batch-size: 100
 
 order:
   service:
