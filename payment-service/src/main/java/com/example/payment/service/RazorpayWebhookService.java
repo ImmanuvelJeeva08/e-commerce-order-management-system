@@ -43,10 +43,9 @@ public class RazorpayWebhookService {
             throw new PaymentValidationException("Invalid webhook JSON");
         }
 
-        if (!"event".equals(root.path("entity").asText())) {
+        if (!root.hasNonNull("event") || !root.get("event").isTextual()) {
             throw new PaymentValidationException("Invalid webhook event");
         }
-
         String event = root.path("event").asText("");
 
         if (event.isBlank()) {

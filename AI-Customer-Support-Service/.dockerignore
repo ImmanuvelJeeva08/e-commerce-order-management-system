@@ -5,3 +5,6 @@ out
 *.log
 .idea
 .vscode
+
+.env
+.env.*
