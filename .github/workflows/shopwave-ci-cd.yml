@@ -41,9 +41,31 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon test
 
+  
   test-ai-service:
     name: Test AI Customer Support Service
     runs-on: ubuntu-latest
+
+    services:
+      pgvector:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: shopwave_vectors
+          POSTGRES_USER: shopwave
+          POSTGRES_PASSWORD: test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U shopwave -d shopwave_vectors"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGVECTOR_URL: jdbc:postgresql://localhost:5432/shopwave_vectors
+      PGVECTOR_USERNAME: shopwave
+      PGVECTOR_PASSWORD: test-password
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -62,6 +84,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon test
+
 
   test-notification-service:
     name: Test Notification Service
