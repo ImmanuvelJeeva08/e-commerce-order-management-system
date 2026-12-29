@@ -249,13 +249,13 @@ jobs:
           ssh "$EC2_USER@$EC2_HOST" "
             cd /opt/shopwave/e-commerce-order-management-system &&
             export IMAGE_TAG='$IMAGE_TAG' &&
-            sudo docker compose -f docker-compose.prod.yml pull \
+            sudo --preserve-env=IMAGE_TAG docker compose -f docker-compose.prod.yml pull \
               frontend \
               order-service \
               payment-service \
               ai-service \
               notification-service &&
-            sudo docker compose -f docker-compose.prod.yml up \
+            sudo --preserve-env=IMAGE_TAG docker compose -f docker-compose.prod.yml up \
               -d --no-build --no-deps \
               frontend \
               order-service \
